@@ -73,6 +73,9 @@ iknk::Vector< T >::Vector(const Vector< T > & rhs)
 template< class T >
 iknk::Vector< T > & iknk::Vector< T >::operator=(const Vector< T > & rhs)
 {
+  if (this == std::addressof(rhs)) {
+    return *this;
+  }
   Vector< T > cpy(rhs);
   swap(cpy);
   return *this;
