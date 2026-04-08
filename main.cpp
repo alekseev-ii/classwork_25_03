@@ -4,7 +4,7 @@
 
 using iknk::Vector;
 
-bool testConstractAndDecstruct(const char ** pname)
+bool testConstructAndDestruct(const char ** pname)
 {
   *pname = __func__;
   iknk::Vector< int > v;
@@ -157,7 +157,7 @@ int main()
   using test_t = bool(*)(const char **);
   using case_t = std::pair< test_t, const char * >;
   case_t tests[] = {
-    {testConstractAndDecstruct, "Vector must be default constructable"},
+    {testConstructAndDestruct, "Vector must be default constructable"},
     {testDefaultVectorIsEmpty, "Default constructed Vector must be empty"},
     {testSizeOfEmptyVector, "Size of empty Vector must be zero"},
     {testSizeOfNonEmptyVector, "Size of non-empty vector must be greater than zero"},
@@ -189,6 +189,8 @@ int main()
       ++failed;
       std::cout << "[Fail] " << testName << "\n";
       std::cout << "\t" << tests[i].second << "\n";
+    } else {
+      std::cout << "[Pass] test " << i + 1 << " " << testName << "\n";
     }
   }
   std::cout << "Summary:\n" << "\t" << (count - failed) << " passed\n";

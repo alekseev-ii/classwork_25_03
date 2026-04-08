@@ -13,6 +13,8 @@ namespace iknk {
     Vector(size_t size, const T & value);
     Vector(const Vector< T > & rhs);
     Vector< T > & operator=(const Vector< T > & rhs);
+    Vector(Vector< T > && rhs) noexcept;
+    Vector< T > & operator=(Vector< T > && rhs) noexcept;
     bool isEmpty() const noexcept;
     size_t getSize() const noexcept;
     size_t getCapacity() const noexcept;
@@ -77,6 +79,23 @@ iknk::Vector< T > & iknk::Vector< T >::operator=(const Vector< T > & rhs)
 }
 
 template< class T >
+iknk::Vector< T >::Vector(Vector< T > && rhs) noexcept:
+  data_(rhs.data_),
+  size_(rhs.size_),
+  capacity_(rhs.capacity_)
+{
+  rhs.data_ = nullptr;
+}
+
+template< class T >
+iknk::Vector< T > & iknk::Vector< T >::operator=(Vector< T > && rhs) noexcept
+{
+  Vector< T > cpy(std::move(rhs));
+  swap(cpy);
+  return *this;
+}
+
+template< class T >
 iknk::Vector< T >::Vector():
   data_(nullptr),
   size_(0),
@@ -129,7 +148,7 @@ const T & iknk::Vector< T >::operator[](size_t id) const noexcept
 }
 
 template< class T >
-void iknk::Vector<T>::swap(Vector<T> & rhs) noexcept
+void iknk::Vector< T >::swap(Vector< T > & rhs) noexcept
 {
   std::swap(data_, rhs.data_);
   std::swap(size_, rhs.size_);
@@ -137,7 +156,7 @@ void iknk::Vector<T>::swap(Vector<T> & rhs) noexcept
 }
 
 template< class T >
-void iknk::Vector<T>::pushFront(const T & value)
+void iknk::Vector< T >::pushFront(const T & value)
 {
   Vector< T > v(getSize() + 1);
   v[0] = value;
@@ -148,7 +167,7 @@ void iknk::Vector<T>::pushFront(const T & value)
 }
 
 template< class T >
-void iknk::Vector<T>::push_back(const T & value)
+void iknk::Vector< T >::push_back(const T & value)
 {
   Vector< T > v(getSize() + 1);
   for (size_t i = 0; i < getSize(); ++i) {
