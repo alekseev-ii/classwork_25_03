@@ -3,6 +3,8 @@
 #include <cstddef>
 #include <stdexcept>
 
+#include "../../../../Program Files/JetBrains/CLion 2025.2/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/vector"
+
 namespace iknk {
   template< class T >
   struct Vector {
@@ -10,7 +12,7 @@ namespace iknk {
     ~Vector();
     Vector(size_t size, const T & value);
     Vector(const Vector< T > & rhs);
-    Vector< T > & operator=(const Vector< T > & rhs) = delete;
+    Vector< T > & operator=(const Vector< T > & rhs);
     bool isEmpty() const noexcept;
     size_t getSize() const noexcept;
     size_t getCapacity() const noexcept;
@@ -61,6 +63,16 @@ iknk::Vector< T >::Vector(const Vector< T > & rhs)
   }
   size_ = rhs.getSize();
   capacity = size_;
+}
+
+template< class T >
+iknk::Vector< T > & iknk::Vector< T >::operator=(const Vector< T > & rhs)
+{
+  Vector< T > cpy(rhs);
+  std::swap(data_, cpy.data_);
+  std::swap(size_, cpy.size_);
+  std::swap(capacity, cpy.capacity);
+  return *this;
 }
 
 template< class T >
