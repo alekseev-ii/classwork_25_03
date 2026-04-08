@@ -1,5 +1,7 @@
 #include "pevector.hpp"
 #include <iostream>
+#include <cstring>
+
 using iknk::Vector;
 
 bool testConstractAndDecstruct(const char ** pname)
@@ -83,6 +85,29 @@ bool testCopyConstructor(const char ** pname)
   return isEqual;
 }
 
+bool testElementCheckedAccess(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(10);
+  return v.at(0) == 10;
+}
+
+bool testElementCheckedOutOfBoundAccess(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  try {
+    v.at(0);
+    return false;
+  } catch (const std::out_of_range & e) {
+    const char * text = e.what();
+    return std::strcmp("index out of range", text) == 0;
+  } catch (...) {
+    return false;
+  }
+}
+
 int main()
 {
   size_t failed = 0;
@@ -95,7 +120,10 @@ int main()
     {testSizeOfNonEmptyVector, "Size of non-empty vector must be greater than zero"},
     {testCapacityOfVector, "Capacity of non-empty vector must be greater than zero"},
     {testPushBackOfVector, "PushBack is wrong"},
-    {testPopBackOfVector, "PopBack is wrong: size of vector is not the same the expected"}
+    {testPopBackOfVector, "PopBack is wrong: size of vector is not the same the expected"},
+    {testElementCheckedAccess, "Inbound access must return lvalue reference"},
+    {testElementCheckedOutOfBoundAccess, "Out of bound access must throw"},
+    {testCopyConstructor, ""}
   };
   size_t count = sizeof(tests) / sizeof(case_t);
   for (size_t i = 0; i < count; i++) {

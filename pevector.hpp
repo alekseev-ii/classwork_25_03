@@ -15,7 +15,11 @@ namespace iknk {
     size_t getSize() const noexcept;
     size_t getCapacity() const noexcept;
 
-    T & operator[](size_t index);
+    T & at(size_t id);
+    const T & at(size_t id) const;
+    const T & operator[](size_t id) const noexcept;
+
+    T & operator[](size_t index) noexcept;
     void pushBack(const T &);
     void popBack();
 
@@ -87,6 +91,30 @@ size_t iknk::Vector< T >::getCapacity() const noexcept
 }
 
 template< class T >
+T & iknk::Vector<T>::at(size_t id)
+{
+  if (id < getSize()) {
+    return data[id];
+  }
+  throw std::out_of_range("index out of range");
+}
+
+template< class T >
+const T & iknk::Vector<T>::at(size_t id) const
+{
+  if (id < getSize()) {
+    return data[id];
+  }
+  throw std::out_of_range("index out of range");
+}
+
+template< class T >
+const T & iknk::Vector<T>::operator[](size_t id) const noexcept
+{
+  return data[id];
+}
+
+template< class T >
 void iknk::Vector< T >::pushBack(const T & value)
 {
   if (size_ == capacity) {
@@ -117,7 +145,7 @@ void iknk::Vector< T >::popBack()
 }
 
 template< class T >
-T & iknk::Vector< T >::operator[](size_t index)
+T & iknk::Vector< T >::operator[](size_t index) noexcept
 {
   return data[index];
 }
