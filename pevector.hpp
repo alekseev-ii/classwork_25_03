@@ -15,6 +15,7 @@ namespace iknk {
     size_t getSize() const noexcept;
     size_t getCapacity() const noexcept;
 
+    // дописать тесты
     T & at(size_t id);
     const T & at(size_t id) const;
     const T & operator[](size_t id) const noexcept;
@@ -56,7 +57,7 @@ iknk::Vector< T >::Vector(const Vector< T > & rhs)
 {
   data_ = new T[rhs.getSize()];
   for (size_t i = 0; i < rhs.getSize(); ++i) {
-    data_[i] = rhs.data[i];
+    data_[i] = rhs.data_[i];
   }
   size_ = rhs.getSize();
   capacity = size_;
