@@ -25,7 +25,7 @@ namespace iknk {
 
     private:
       explicit Vector(size_t size);
-      T * data;
+      T * data_;
       size_t size_, capacity;
   };
 }
@@ -47,16 +47,16 @@ iknk::Vector< T >::Vector(size_t size, const T & value):
   Vector(size)
 {
   for (size_t i = 0; i < size; i++) {
-    data[i] = value;
+    data_[i] = value;
   }
 }
 
 template< class T >
 iknk::Vector< T >::Vector(const Vector< T > & rhs)
 {
-  data = new T[rhs.getSize()];
+  data_ = new T[rhs.getSize()];
   for (size_t i = 0; i < rhs.getSize(); ++i) {
-    data[i] = rhs.data[i];
+    data_[i] = rhs.data[i];
   }
   size_ = rhs.getSize();
   capacity = size_;
@@ -64,7 +64,7 @@ iknk::Vector< T >::Vector(const Vector< T > & rhs)
 
 template< class T >
 iknk::Vector< T >::Vector():
-  data(nullptr),
+  data_(nullptr),
   size_(0),
   capacity(0)
 {
@@ -73,12 +73,12 @@ iknk::Vector< T >::Vector():
 template< class T >
 iknk::Vector< T >::~Vector()
 {
-  delete [] data;
+  delete [] data_;
 }
 
 template< class T >
 iknk::Vector< T >::Vector(size_t size):
-  data(size ? new T[size] : nullptr),
+  data_(size ? new T[size] : nullptr),
   size_(size),
   capacity(size)
 {
@@ -94,7 +94,7 @@ template< class T >
 T & iknk::Vector<T>::at(size_t id)
 {
   if (id < getSize()) {
-    return data[id];
+    return data_[id];
   }
   throw std::out_of_range("index out of range");
 }
@@ -103,7 +103,7 @@ template< class T >
 const T & iknk::Vector<T>::at(size_t id) const
 {
   if (id < getSize()) {
-    return data[id];
+    return data_[id];
   }
   throw std::out_of_range("index out of range");
 }
@@ -111,7 +111,7 @@ const T & iknk::Vector<T>::at(size_t id) const
 template< class T >
 const T & iknk::Vector<T>::operator[](size_t id) const noexcept
 {
-  return data[id];
+  return data_[id];
 }
 
 template< class T >
@@ -123,16 +123,16 @@ void iknk::Vector< T >::pushBack(const T & value)
       new_data = new T[capacity * 2];
       capacity *= 2;
       for (size_t i = 0; i < size_; i++) {
-        new_data[i] = data[i];
+        new_data[i] = data_[i];
       }
-      delete [] data;
-      data = new_data;
+      delete [] data_;
+      data_ = new_data;
     } catch (...) {
       delete new_data;
       throw;
     }
   }
-  data[size_++] = value;
+  data_[size_++] = value;
 }
 
 template< class T >
@@ -147,6 +147,6 @@ void iknk::Vector< T >::popBack()
 template< class T >
 T & iknk::Vector< T >::operator[](size_t index) noexcept
 {
-  return data[index];
+  return data_[index];
 }
 #endif
