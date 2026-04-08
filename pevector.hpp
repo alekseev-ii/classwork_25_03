@@ -21,7 +21,8 @@ namespace iknk {
     T & at(size_t id);
     const T & at(size_t id) const;
     const T & operator[](size_t id) const noexcept;
-    void swap(Vector< T > & rhs);
+    void swap(Vector< T > & rhs) noexcept;
+    void pushFront(const T & value);
 
     T & operator[](size_t id) noexcept;
     void pushBack(const T &);
@@ -127,11 +128,22 @@ const T & iknk::Vector< T >::operator[](size_t id) const noexcept
 }
 
 template< class T >
-void iknk::Vector<T>::swap(Vector<T> & rhs)
+void iknk::Vector<T>::swap(Vector<T> & rhs) noexcept
 {
   std::swap(data_, rhs.data_);
   std::swap(size_, rhs.size_);
   std::swap(capacity_, rhs.capacity_);
+}
+
+template< class T >
+void iknk::Vector<T>::pushFront(const T & value)
+{
+  Vector< T > v(getSize() + 1);
+  v[0] = value;
+  for (size_t i = 1; i < v.getSize(); ++i) {
+    v[i] = (*this)[i - 1];
+  }
+  swap(v);
 }
 
 template< class T >
