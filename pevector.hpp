@@ -117,7 +117,7 @@ const T & iknk::Vector< T >::operator[](size_t id) const noexcept
 template< class T >
 T & iknk::Vector< T >::operator[](size_t id) noexcept
 {
-  return data_[id];
+  return const_cast< T & >((*static_cast< const Vector< T > * >(this))[id]);
 }
 
 template< class T >
