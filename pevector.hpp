@@ -2,18 +2,21 @@
 #define PE_VECTOR_HPP
 #include <cstddef>
 #include <stdexcept>
-
-#include "../../../../Program Files/JetBrains/CLion 2025.2/bin/mingw/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/vector"
+#include <initializer_list>
 
 namespace iknk {
   template< class T >
   struct Vector {
     Vector();
     ~Vector();
+    explicit Vector(std::initializer_list< T > init);
     Vector(size_t size, const T & value);
     Vector(const Vector< T > & rhs);
+
+    // дописать тесты
     Vector< T > & operator=(const Vector< T > & rhs);
     Vector(Vector< T > && rhs) noexcept;
+
     Vector< T > & operator=(Vector< T > && rhs) noexcept;
     bool isEmpty() const noexcept;
     size_t getSize() const noexcept;
@@ -26,6 +29,23 @@ namespace iknk {
     void swap(Vector< T > & rhs) noexcept;
     void pushFront(const T & value);
     void push_back(const T & value);
+
+    // использовать copy and swap
+    // реализовать + тесты
+    void insert(size_t id, const T & value);
+    void insert(size_t id, const Vector< T > & rhs, size_t begin, size_t end);
+    void erase(size_t id);
+    void erase(size_t begin, size_t end);
+
+    // additional
+    // реализовать итераторы (random access) (const/non const)
+    // не тестировать
+    // Придумать по 3 insert/erase (всего 6) но с итераторами
+    struct VectorIterator {
+    };
+
+    template< class FwdIterator >
+    void insert(VectorIterator pos, FwdIterator begin, FwdIterator end);
 
     T & operator[](size_t id) noexcept;
     void pushBack(const T &);
@@ -110,6 +130,16 @@ template< class T >
 iknk::Vector< T >::~Vector()
 {
   delete [] data_;
+}
+
+template< class T >
+iknk::Vector< T >::Vector(std::initializer_list< T > init):
+  Vector(init.size())
+{
+  size_t j = 0;
+  for (auto i = init.begin; i != init.end(); ++i) {
+    data_[j++] = *i;
+  }
 }
 
 template< class T >
