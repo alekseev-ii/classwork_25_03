@@ -29,7 +29,7 @@ namespace iknk {
     private:
       explicit Vector(size_t size);
       T * data_;
-      size_t size_, capacity;
+      size_t size_, capacity_;
   };
 }
 
@@ -62,7 +62,7 @@ iknk::Vector< T >::Vector(const Vector< T > & rhs)
     data_[i] = rhs.data_[i];
   }
   size_ = rhs.getSize();
-  capacity = size_;
+  capacity_ = size_;
 }
 
 template< class T >
@@ -71,7 +71,7 @@ iknk::Vector< T > & iknk::Vector< T >::operator=(const Vector< T > & rhs)
   Vector< T > cpy(rhs);
   std::swap(data_, cpy.data_);
   std::swap(size_, cpy.size_);
-  std::swap(capacity, cpy.capacity);
+  std::swap(capacity_, cpy.capacity_);
   return *this;
 }
 
@@ -79,7 +79,7 @@ template< class T >
 iknk::Vector< T >::Vector():
   data_(nullptr),
   size_(0),
-  capacity(0)
+  capacity_(0)
 {
 }
 
@@ -93,14 +93,14 @@ template< class T >
 iknk::Vector< T >::Vector(size_t size):
   data_(size ? new T[size] : nullptr),
   size_(size),
-  capacity(size)
+  capacity_(size)
 {
 }
 
 template< class T >
 size_t iknk::Vector< T >::getCapacity() const noexcept
 {
-  return capacity;
+  return capacity_;
 }
 
 template< class T >
@@ -136,11 +136,11 @@ T & iknk::Vector< T >::operator[](size_t id) noexcept
 template< class T >
 void iknk::Vector< T >::pushBack(const T & value)
 {
-  if (size_ == capacity) {
+  if (size_ == capacity_) {
     T * new_data = nullptr;
     try {
-      new_data = new T[capacity * 2];
-      capacity *= 2;
+      new_data = new T[capacity_ * 2];
+      capacity_ *= 2;
       for (size_t i = 0; i < size_; i++) {
         new_data[i] = data_[i];
       }
