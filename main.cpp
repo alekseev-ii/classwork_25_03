@@ -77,10 +77,19 @@ bool testCopyConstructor(const char ** pname)
 {
   *pname = __func__;
   Vector< int > v; // ??? вектор с заданными значениями
+  v.pushBack(1);
+  v.pushBack(2);
   Vector< int > yav = v;
+  if (!v.isEmpty() && !yav.isEmpty()) {
+    throw std::logic_error("vectors excepted to be unempty");
+  }
   bool isEqual = yav.getSize() == v.getSize();
   for (size_t i = 0; isEqual && i < v.getSize(); ++i) {
-    // ??? доступ к элементам
+    try {
+      isEqual = yav.at(i) == v.at(i);
+    } catch (...) {
+      return false;
+    }
   }
   return isEqual;
 }
@@ -133,7 +142,14 @@ int main()
   size_t count = sizeof(tests) / sizeof(case_t);
   for (size_t i = 0; i < count; i++) {
     const char * testName = nullptr;
-    bool r = tests[i].first(&testName);
+    bool r = false;
+    try {
+      r = tests[i].first(&testName);
+    } catch (const std::logic_error & e) {
+      std::cout << "[NOT RUN] " << testName << "\n";
+      std::cout << "\t" << "Reason: " << e.what() << "\n";
+      continue;
+    }
     if (!r) {
       failed++;
       std::cout << "[Fail] " << testName << "\n";
