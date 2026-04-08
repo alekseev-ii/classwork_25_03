@@ -107,10 +107,39 @@ bool testElementCheckedAccess(const char ** pname)
   }
 }
 
+bool testElementCheckedConstAccess(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(10);
+  const Vector< int > & rv = v;
+  try {
+    const int & r = rv.at(0);
+    return v.at(0) == 10;
+  } catch (...) {
+    return false;
+  }
+}
+
 bool testElementCheckedOutOfBoundAccess(const char ** pname)
 {
   *pname = __func__;
   Vector< int > v;
+  try {
+    v.at(0);
+    return false;
+  } catch (const std::out_of_range & e) {
+    const char * text = e.what();
+    return std::strcmp("index out of range", text) == 0;
+  } catch (...) {
+    return false;
+  }
+}
+
+bool testElementCheckedOutOfBoundConstAccess(const char ** pname)
+{
+  *pname = __func__;
+  const Vector< int > v;
   try {
     v.at(0);
     return false;
@@ -136,10 +165,12 @@ int main()
     {testPushBackOfVector, "PushBack is wrong"},
     {testPopBackOfVector, "PopBack is wrong: size of vector is not the same the expected"},
     {testElementCheckedAccess, "Inbound access must return lvalue reference"},
+    {testElementCheckedConstAccess, "Same as last, but const"},
     {
       testElementCheckedOutOfBoundAccess,
       "Out of bound access must generate exception with specific text"
     },
+    {testElementCheckedOutOfBoundConstAccess, ""},
     {testCopyConstructor, "ne shmogla"}
   };
   size_t count = sizeof(tests) / sizeof(case_t);

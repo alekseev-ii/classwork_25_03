@@ -19,7 +19,7 @@ namespace iknk {
     const T & at(size_t id) const;
     const T & operator[](size_t id) const noexcept;
 
-    T & operator[](size_t index) noexcept;
+    T & operator[](size_t id) noexcept;
     void pushBack(const T &);
     void popBack();
 
@@ -91,25 +91,31 @@ size_t iknk::Vector< T >::getCapacity() const noexcept
 }
 
 template< class T >
-T & iknk::Vector<T>::at(size_t id)
+T & iknk::Vector< T >::at(size_t id)
+{
+  const Vector< T > * cthis = this;
+  const T & cr = cthis->at(id);
+  T & r = const_cast< T & >(cr);
+  return r;
+}
+
+template< class T >
+const T & iknk::Vector< T >::at(size_t id) const
 {
   if (id < getSize()) {
-    return data_[id];
+    return (*this)[id];
   }
   throw std::out_of_range("index out of range");
 }
 
 template< class T >
-const T & iknk::Vector<T>::at(size_t id) const
+const T & iknk::Vector< T >::operator[](size_t id) const noexcept
 {
-  if (id < getSize()) {
-    return data_[id];
-  }
-  throw std::out_of_range("index out of range");
+  return data_[id];
 }
 
 template< class T >
-const T & iknk::Vector<T>::operator[](size_t id) const noexcept
+T & iknk::Vector< T >::operator[](size_t id) noexcept
 {
   return data_[id];
 }
@@ -142,11 +148,5 @@ void iknk::Vector< T >::popBack()
     throw std::logic_error("Logic error: vector is empty");
   }
   size_--;
-}
-
-template< class T >
-T & iknk::Vector< T >::operator[](size_t index) noexcept
-{
-  return data_[index];
 }
 #endif
