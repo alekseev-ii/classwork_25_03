@@ -5,21 +5,21 @@ using iknk::Vector;
 bool testConstractAndDecstruct(const char ** pname)
 {
   *pname = __func__;
-  iknk::Vector<int> v;
+  iknk::Vector< int > v;
   return true;
 }
 
 bool testDefaultVectorIsEmpty(const char ** pname)
 {
   *pname = __func__;
-  Vector<int> v;
+  Vector< int > v;
   return v.isEmpty();
 }
 
 bool testSizeOfEmptyVector(const char ** pname)
 {
   *pname = __func__;
-  Vector<int> v;
+  Vector< int > v;
   return !v.getSize();
 }
 
@@ -27,13 +27,10 @@ bool testSizeOfNonEmptyVector(const char ** pname)
 {
   *pname = __func__;
   constexpr size_t size = 2ull;
-  try
-  {
-    Vector<int> v(size, 10);
+  try {
+    Vector< int > v(size, 10);
     return v.getSize() == size;
-  }
-  catch(...)
-  {
+  } catch (...) {
     throw;
   }
 }
@@ -42,13 +39,10 @@ bool testCapacityOfVector(const char ** pname)
 {
   *pname = __func__;
   constexpr size_t size = 2ull;
-  try
-  {
-    Vector<int> v(size, 10);
+  try {
+    Vector< int > v(size, 10);
     return v.getCapacity() == size;
-  }
-  catch(...)
-  {
+  } catch (...) {
     throw;
   }
 }
@@ -56,14 +50,11 @@ bool testCapacityOfVector(const char ** pname)
 bool testPushBackOfVector(const char ** pname)
 {
   *pname = __func__;
-  try
-  {
-    Vector<int> v(2, 10);
+  try {
+    Vector< int > v(2, 10);
     v.pushBack(7);
     return v[v.getSize() - 1] == 7;
-  }
-  catch (...)
-  {
+  } catch (...) {
     throw;
   }
 }
@@ -71,23 +62,32 @@ bool testPushBackOfVector(const char ** pname)
 bool testPopBackOfVector(const char ** pname)
 {
   *pname = __func__;
-  try
-  {
-    Vector<int> v(2, 10);
+  try {
+    Vector< int > v(2, 10);
     v.popBack();
     return v.getSize() == 1;
-  }
-  catch (...)
-  {
+  } catch (...) {
     throw;
   }
+}
+
+bool testCopyConstructor(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v; // ??? вектор с заданными значениями
+  Vector< int > yav = v;
+  bool isEqual = yav.getSize() == v.getSize();
+  for (size_t i = 0; isEqual && i < v.getSize(); ++i) {
+    // ??? доступ к элементам
+  }
+  return isEqual;
 }
 
 int main()
 {
   size_t failed = 0;
   using test_t = bool(*)(const char **);
-  using case_t = std::pair<test_t, const char *>;
+  using case_t = std::pair< test_t, const char * >;
   case_t tests[] = {
     {testConstractAndDecstruct, "Vector must be default constructable"},
     {testDefaultVectorIsEmpty, "Default constructed Vector must be empty"},
@@ -98,12 +98,10 @@ int main()
     {testPopBackOfVector, "PopBack is wrong: size of vector is not the same the expected"}
   };
   size_t count = sizeof(tests) / sizeof(case_t);
-  for (size_t i = 0; i < count; i++)
-  {
+  for (size_t i = 0; i < count; i++) {
     const char * testName = nullptr;
     bool r = tests[i].first(&testName);
-    if (!r)
-    {
+    if (!r) {
       failed++;
       std::cout << "[Fail] " << testName << "\n";
       std::cout << "\t" << tests[i].second << "\n";
