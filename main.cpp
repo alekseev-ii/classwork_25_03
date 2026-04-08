@@ -80,7 +80,7 @@ bool testCopyConstructor(const char ** pname)
   v.pushBack(1);
   v.pushBack(2);
   Vector< int > yav = v;
-  if (!v.isEmpty() && !yav.isEmpty()) {
+  if (v.isEmpty() || yav.isEmpty()) {
     throw std::logic_error("vectors excepted to be unempty");
   }
   bool isEqual = yav.getSize() == v.getSize();
@@ -136,8 +136,11 @@ int main()
     {testPushBackOfVector, "PushBack is wrong"},
     {testPopBackOfVector, "PopBack is wrong: size of vector is not the same the expected"},
     {testElementCheckedAccess, "Inbound access must return lvalue reference"},
-    {testElementCheckedOutOfBoundAccess, "Out of bound access must throw"},
-    {testCopyConstructor, ""}
+    {
+      testElementCheckedOutOfBoundAccess,
+      "Out of bound access must generate exception with specific text"
+    },
+    {testCopyConstructor, "ne shmogla"}
   };
   size_t count = sizeof(tests) / sizeof(case_t);
   for (size_t i = 0; i < count; i++) {
@@ -148,10 +151,11 @@ int main()
     } catch (const std::logic_error & e) {
       std::cout << "[NOT RUN] " << testName << "\n";
       std::cout << "\t" << "Reason: " << e.what() << "\n";
+      ++failed;
       continue;
     }
     if (!r) {
-      failed++;
+      ++failed;
       std::cout << "[Fail] " << testName << "\n";
       std::cout << "\t" << tests[i].second << "\n";
     }
