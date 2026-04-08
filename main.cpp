@@ -90,7 +90,12 @@ bool testElementCheckedAccess(const char ** pname)
   *pname = __func__;
   Vector< int > v;
   v.pushBack(10);
-  return v.at(0) == 10;
+  try {
+    int & r = v.at(0);
+    return v.at(0) == 10;
+  } catch (...) {
+    return false;
+  }
 }
 
 bool testElementCheckedOutOfBoundAccess(const char ** pname)
