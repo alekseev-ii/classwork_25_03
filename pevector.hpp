@@ -3,19 +3,18 @@
 #include <cstddef>
 #include <stdexcept>
 #include <initializer_list>
+#include <iostream>
 
 namespace iknk {
   template< class T >
   struct Vector {
-    Vector(); //
     ~Vector();  //
     Vector(const Vector< T > & rhs); //
-
-    // дописать тесты
     Vector< T > & operator=(const Vector< T > & rhs); //
     Vector(Vector< T > && rhs) noexcept; //
     Vector< T > & operator=(Vector< T > && rhs) noexcept; //
 
+    Vector(); //
     explicit Vector(std::initializer_list< T > init); //
     Vector(size_t size, const T & value); //
 
@@ -23,7 +22,6 @@ namespace iknk {
     size_t getSize() const noexcept; //
     size_t getCapacity() const noexcept; //
 
-    // дописать тесты
     T & operator[](size_t id) noexcept; //
     const T & operator[](size_t id) const noexcept; //
     T & at(size_t id); //
@@ -182,7 +180,9 @@ const T & iknk::Vector< T >::at(size_t id) const
 template< class T >
 void iknk::Vector< T >::swap(Vector< T > & rhs) noexcept
 {
-  std::swap(data_, rhs.data_);
+  T * tmp = data_;
+  data_ = rhs.data_;
+  rhs.data_ = tmp;
   std::swap(size_, rhs.size_);
   std::swap(capacity_, rhs.capacity_);
 }
@@ -204,9 +204,9 @@ void iknk::Vector< T >::pushBack(const T & value)
   if (size_ == capacity_) {
     T * new_data = nullptr;
     try {
-      new_data = new T[capacity_ * 2];
-      capacity_ *= 2;
-      for (size_t i = 0; i < size_; i++) {
+      new_data = new T[capacity_ ? capacity_ * 2 : 1];
+      capacity_ = capacity_ ? capacity_ * 2 : 1;
+      for (size_t i = 0; i < size_; ++i) {
         new_data[i] = data_[i];
       }
       delete [] data_;

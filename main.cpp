@@ -277,7 +277,8 @@ bool testSwap(const char ** pname)
   v2.pushBack(5);
   Vector< int > cv1 = v2, cv2 = v1;
   cv1.swap(cv2);
-  return cv1 == v1 && cv2 == v2;
+  return cv1 == v1 && cv1.getCapacity() == v1.getSize() &&
+      cv2 == v2 && cv2.getCapacity() == v2.getSize();
 }
 
 bool testOperatorEqual(const char ** pname)
@@ -291,7 +292,7 @@ bool testOperatorEqual(const char ** pname)
   v2.pushBack(4);
   v2.pushBack(5);
   Vector< int > v3 = v2;
-  return !(v1 == v2) && v3 == v2;
+  return !(v1 == v2) && (v3 == v2);
 }
 
 bool testPushFront(const char ** pname)
@@ -328,6 +329,18 @@ int main()
   using case_t = std::pair< test_t, const char * >;
   case_t tests[] = {
     {testConstructAndDestruct, "Vector must be default constructable"},
+    {testCopyConstructor, "Copy constructor must create Vector with same size and equal elements"},
+    {testCopyOperator, "Copy operator must change exist Vector for same size and equal elements"},
+    {testSelfCopyOperator, "Copy operator when calls for the same object must not change it"},
+    {
+      testMovingConstructor,
+      "Moving constructor must construct Vector with same size and same addresses of elements"
+    },
+    {
+      testMovingOperator,
+      "Moving operator must change exist Vector with same size and same addresses of elements"
+    },
+    {testSelfMovingOperator, "Moving operator when calls for the same object must not change it"},
     {testDefaultVectorIsEmpty, "Default constructed Vector must be empty"},
     {testSizeOfEmptyVector, "Size of empty Vector must be zero"},
     {testSizeOfNonEmptyVector, "Size of non-empty vector must be greater than zero"},
@@ -340,8 +353,17 @@ int main()
       testElementCheckedOutOfBoundAccess,
       "Out of bound access must generate exception with specific text"
     },
-    {testElementCheckedOutOfBoundConstAccess, ""},
-    {testCopyConstructor, "ne shmogla"}
+    {testElementCheckedOutOfBoundConstAccess, "Same as last, but const"},
+    {testElementAccess, "operator[] must return lvalue reference"},
+    {testElementConstAccess, "const operator[] must return const lvalue reference"},
+    {testSwap, "swap must swap Vectors data, size and capacity"},
+    {
+      testOperatorEqual,
+      "operator== must return true on equal vectors and false on non equal "
+      "(vectors are equal if their size is equal and each element is equal"
+    },
+    {testPushFront, "PushFront must add element in front of Vector"},
+    {testPush_back, "push_back must element in back of Vector (using copy and swap)"},
   };
   size_t count = sizeof(tests) / sizeof(case_t);
   for (size_t i = 0; i < count; i++) {
@@ -359,8 +381,6 @@ int main()
       ++failed;
       std::cout << "[Fail] " << testName << "\n";
       std::cout << "\t" << tests[i].second << "\n";
-    } else {
-      std::cout << "[Pass] test " << i + 1 << " " << testName << "\n";
     }
   }
   std::cout << "Summary:\n" << "\t" << (count - failed) << " passed\n";
