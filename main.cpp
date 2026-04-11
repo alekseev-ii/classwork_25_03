@@ -123,6 +123,25 @@ bool testCopyOperator(const char ** pname)
   return isEqual;
 }
 
+bool testSelfCopyOperator(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  v.pushBack(2);
+  size_t s = v.getSize();
+  v = v;
+  bool isGood = true;
+  try {
+    isGood = v.getSize() == s;
+    isGood = isGood ? v.at(0) == 1 : false;
+    isGood = isGood ? v.at(1) == 2 : false;
+  } catch (...) {
+    return false;
+  }
+  return isGood;
+}
+
 bool testMovingConstructor(const char ** pname)
 {
   *pname = __func__;
@@ -155,6 +174,27 @@ bool testMovingOperator(const char ** pname)
   return yav.getSize() == size &&
       std::addressof(yav[0]) == p1 &&
       std::addressof(yav[1]) == p2;
+}
+
+bool testSelfMovingOperator(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  v.pushBack(2);
+  int * p1 = std::addressof(v[0]);
+  int * p2 = std::addressof(v[1]);
+  size_t s = v.getSize();
+  v = v;
+  bool isGood = true;
+  try {
+    isGood = v.getSize() == s;
+    isGood = isGood ? std::addressof(v.at(0)) == p1 : false;
+    isGood = isGood ? std::addressof(v.at(1)) == p2 : false;
+  } catch (...) {
+    return false;
+  }
+  return isGood;
 }
 
 bool testElementCheckedAccess(const char ** pname)
