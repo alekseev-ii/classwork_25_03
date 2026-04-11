@@ -16,15 +16,15 @@ namespace iknk {
     Vector(Vector< T > && rhs) noexcept; //
     Vector< T > & operator=(Vector< T > && rhs) noexcept; //
 
-    explicit Vector(std::initializer_list< T > init);
-    Vector(size_t size, const T & value);
+    explicit Vector(std::initializer_list< T > init); //
+    Vector(size_t size, const T & value); //
 
     bool isEmpty() const noexcept; //
     size_t getSize() const noexcept; //
     size_t getCapacity() const noexcept; //
 
     // дописать тесты
-    T & operator[](size_t id) noexcept;
+    T & operator[](size_t id) noexcept; //
     const T & operator[](size_t id) const noexcept;
     T & at(size_t id); //
     const T & at(size_t id) const; //

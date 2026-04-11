@@ -197,6 +197,33 @@ bool testSelfMovingOperator(const char ** pname)
   return isGood;
 }
 
+bool testElementAccess(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  try {
+    int & r = v[0];
+    return v[0] == 1;
+  } catch (...) {
+    return false;
+  }
+}
+
+bool testElementConstAccess(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  const Vector< int > & rv = v;
+  try {
+    const int & r = rv[0];
+    return v[0] == 1;
+  } catch (...) {
+    return false;
+  }
+}
+
 bool testElementCheckedAccess(const char ** pname)
 {
   *pname = __func__;
