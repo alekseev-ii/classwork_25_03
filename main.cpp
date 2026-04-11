@@ -123,6 +123,21 @@ bool testCopyOperator(const char ** pname)
   return isEqual;
 }
 
+bool testMovingConstructor(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  v.pushBack(2);
+  int * p1 = std::addressof(v[0]);
+  int * p2 = std::addressof(v[1]);
+  size_t size = v.getSize();
+  Vector< int > yav = std::move(v);
+  return yav.getSize() == size &&
+      std::addressof(yav[0]) == p1 &&
+      std::addressof(yav[1]) == p2;
+}
+
 bool testElementCheckedAccess(const char ** pname)
 {
   *pname = __func__;
