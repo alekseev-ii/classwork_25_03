@@ -7,7 +7,7 @@ using iknk::Vector;
 bool testConstructAndDestruct(const char ** pname)
 {
   *pname = __func__;
-  iknk::Vector< int > v;
+  Vector< int > v;
   return true;
 }
 

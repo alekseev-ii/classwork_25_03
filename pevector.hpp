@@ -9,26 +9,30 @@ namespace iknk {
   struct Vector {
     Vector();
     ~Vector();
-    explicit Vector(std::initializer_list< T > init);
-    Vector(size_t size, const T & value);
     Vector(const Vector< T > & rhs);
 
     // дописать тесты
     Vector< T > & operator=(const Vector< T > & rhs);
     Vector(Vector< T > && rhs) noexcept;
-
     Vector< T > & operator=(Vector< T > && rhs) noexcept;
+
+    explicit Vector(std::initializer_list< T > init);
+    Vector(size_t size, const T & value);
+
     bool isEmpty() const noexcept;
     size_t getSize() const noexcept;
     size_t getCapacity() const noexcept;
 
     // дописать тесты
+    T & operator[](size_t id) noexcept;
+    const T & operator[](size_t id) const noexcept;
     T & at(size_t id);
     const T & at(size_t id) const;
-    const T & operator[](size_t id) const noexcept;
     void swap(Vector< T > & rhs) noexcept;
     void pushFront(const T & value);
+    void pushBack(const T &);
     void push_back(const T & value);
+    void popBack();
 
     // использовать copy and swap
     // реализовать + тесты
@@ -47,10 +51,6 @@ namespace iknk {
     template< class FwdIterator >
     void insert(VectorIterator pos, FwdIterator begin, FwdIterator end);
 
-    T & operator[](size_t id) noexcept;
-    void pushBack(const T &);
-    void popBack();
-
     private:
       explicit Vector(size_t size);
       T * data_;
@@ -59,24 +59,17 @@ namespace iknk {
 }
 
 template< class T >
-bool iknk::Vector< T >::isEmpty() const noexcept
+iknk::Vector< T >::Vector():
+  data_(nullptr),
+  size_(0),
+  capacity_(0)
 {
-  return !size_;
 }
 
 template< class T >
-size_t iknk::Vector< T >::getSize() const noexcept
+iknk::Vector< T >::~Vector()
 {
-  return size_;
-}
-
-template< class T >
-iknk::Vector< T >::Vector(size_t size, const T & value):
-  Vector(size)
-{
-  for (size_t i = 0; i < size; i++) {
-    data_[i] = value;
-  }
+  delete [] data_;
 }
 
 template< class T >
@@ -119,17 +112,12 @@ iknk::Vector< T > & iknk::Vector< T >::operator=(Vector< T > && rhs) noexcept
 }
 
 template< class T >
-iknk::Vector< T >::Vector():
-  data_(nullptr),
-  size_(0),
-  capacity_(0)
+iknk::Vector< T >::Vector(size_t size, const T & value):
+  Vector(size)
 {
-}
-
-template< class T >
-iknk::Vector< T >::~Vector()
-{
-  delete [] data_;
+  for (size_t i = 0; i < size; i++) {
+    data_[i] = value;
+  }
 }
 
 template< class T >
@@ -143,17 +131,33 @@ iknk::Vector< T >::Vector(std::initializer_list< T > init):
 }
 
 template< class T >
-iknk::Vector< T >::Vector(size_t size):
-  data_(size ? new T[size] : nullptr),
-  size_(size),
-  capacity_(size)
+bool iknk::Vector< T >::isEmpty() const noexcept
 {
+  return !size_;
+}
+
+template< class T >
+size_t iknk::Vector< T >::getSize() const noexcept
+{
+  return size_;
 }
 
 template< class T >
 size_t iknk::Vector< T >::getCapacity() const noexcept
 {
   return capacity_;
+}
+
+template< class T >
+T & iknk::Vector< T >::operator[](size_t id) noexcept
+{
+  return const_cast< T & >((*static_cast< const Vector< T > * >(this))[id]);
+}
+
+template< class T >
+const T & iknk::Vector< T >::operator[](size_t id) const noexcept
+{
+  return data_[id];
 }
 
 template< class T >
@@ -175,12 +179,6 @@ const T & iknk::Vector< T >::at(size_t id) const
 }
 
 template< class T >
-const T & iknk::Vector< T >::operator[](size_t id) const noexcept
-{
-  return data_[id];
-}
-
-template< class T >
 void iknk::Vector< T >::swap(Vector< T > & rhs) noexcept
 {
   std::swap(data_, rhs.data_);
@@ -197,23 +195,6 @@ void iknk::Vector< T >::pushFront(const T & value)
     v[i] = (*this)[i - 1];
   }
   swap(v);
-}
-
-template< class T >
-void iknk::Vector< T >::push_back(const T & value)
-{
-  Vector< T > v(getSize() + 1);
-  for (size_t i = 0; i < getSize(); ++i) {
-    v[i] = (*this)[i];
-  }
-  v[getSize()] = value;
-  swap(v);
-}
-
-template< class T >
-T & iknk::Vector< T >::operator[](size_t id) noexcept
-{
-  return const_cast< T & >((*static_cast< const Vector< T > * >(this))[id]);
 }
 
 template< class T >
@@ -238,6 +219,17 @@ void iknk::Vector< T >::pushBack(const T & value)
 }
 
 template< class T >
+void iknk::Vector< T >::push_back(const T & value)
+{
+  Vector< T > v(getSize() + 1);
+  for (size_t i = 0; i < getSize(); ++i) {
+    v[i] = (*this)[i];
+  }
+  v[getSize()] = value;
+  swap(v);
+}
+
+template< class T >
 void iknk::Vector< T >::popBack()
 {
   if (size_ == 0) {
@@ -245,4 +237,13 @@ void iknk::Vector< T >::popBack()
   }
   size_--;
 }
+
+template< class T >
+iknk::Vector< T >::Vector(size_t size):
+  data_(size ? new T[size] : nullptr),
+  size_(size),
+  capacity_(size)
+{
+}
+
 #endif
