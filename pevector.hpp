@@ -13,8 +13,8 @@ namespace iknk {
 
     // дописать тесты
     Vector< T > & operator=(const Vector< T > & rhs); //
-    Vector(Vector< T > && rhs) noexcept;
-    Vector< T > & operator=(Vector< T > && rhs) noexcept;
+    Vector(Vector< T > && rhs) noexcept; //
+    Vector< T > & operator=(Vector< T > && rhs) noexcept; //
 
     explicit Vector(std::initializer_list< T > init);
     Vector(size_t size, const T & value);
