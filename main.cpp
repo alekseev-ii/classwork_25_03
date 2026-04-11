@@ -294,6 +294,33 @@ bool testOperatorEqual(const char ** pname)
   return !(v1 == v2) && v3 == v2;
 }
 
+bool testPushFront(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  v.pushBack(2);
+  v.pushFront(0);
+  bool isGood = v.getSize() == 3;
+  for (size_t i = 0; isGood && i < v.getSize(); ++i) {
+    isGood = v[i] == i;
+  }
+  return isGood;
+}
+
+bool testPush_back(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(0);
+  v.push_back(1);
+  bool isGood = v.getSize() == 2;
+  for (size_t i = 0; isGood && i < v.getSize(); ++i) {
+    isGood = v[i] == i;
+  }
+  return isGood;
+}
+
 int main()
 {
   size_t failed = 0;

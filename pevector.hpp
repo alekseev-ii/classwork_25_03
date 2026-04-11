@@ -29,11 +29,11 @@ namespace iknk {
     T & at(size_t id); //
     const T & at(size_t id) const; //
     void swap(Vector< T > & rhs) noexcept; //
-    void pushFront(const T & value);
+    void pushFront(const T & value); //
     void pushBack(const T &); //
-    void push_back(const T & value);
+    void push_back(const T & value); //
     void popBack(); //
-    bool operator==(const Vector< T > & rhs) const;
+    bool operator==(const Vector< T > & rhs) const; //
 
     // использовать copy and swap
     // реализовать + тесты
