@@ -7,32 +7,32 @@
 namespace iknk {
   template< class T >
   struct Vector {
-    Vector();
-    ~Vector();
-    Vector(const Vector< T > & rhs);
+    Vector(); //
+    ~Vector();  //
+    Vector(const Vector< T > & rhs); //
 
     // дописать тесты
-    Vector< T > & operator=(const Vector< T > & rhs);
+    Vector< T > & operator=(const Vector< T > & rhs); //
     Vector(Vector< T > && rhs) noexcept;
     Vector< T > & operator=(Vector< T > && rhs) noexcept;
 
     explicit Vector(std::initializer_list< T > init);
     Vector(size_t size, const T & value);
 
-    bool isEmpty() const noexcept;
-    size_t getSize() const noexcept;
-    size_t getCapacity() const noexcept;
+    bool isEmpty() const noexcept; //
+    size_t getSize() const noexcept; //
+    size_t getCapacity() const noexcept; //
 
     // дописать тесты
     T & operator[](size_t id) noexcept;
     const T & operator[](size_t id) const noexcept;
-    T & at(size_t id);
-    const T & at(size_t id) const;
+    T & at(size_t id); //
+    const T & at(size_t id) const; //
     void swap(Vector< T > & rhs) noexcept;
     void pushFront(const T & value);
-    void pushBack(const T &);
+    void pushBack(const T &); //
     void push_back(const T & value);
-    void popBack();
+    void popBack(); //
 
     // использовать copy and swap
     // реализовать + тесты

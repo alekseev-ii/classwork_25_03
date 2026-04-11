@@ -76,10 +76,39 @@ bool testPopBackOfVector(const char ** pname)
 bool testCopyConstructor(const char ** pname)
 {
   *pname = __func__;
-  Vector< int > v; // ??? вектор с заданными значениями
+  Vector< int > v;
   v.pushBack(1);
   v.pushBack(2);
   Vector< int > yav = v;
+  if (v.isEmpty() || yav.isEmpty()) {
+    throw std::logic_error("vectors excepted to be unempty");
+  }
+  bool isEqual = yav.getSize() == v.getSize();
+  for (size_t i = 0; isEqual && i < v.getSize(); ++i) {
+    try {
+      isEqual = yav.at(i) == v.at(i);
+    } catch (...) {
+      return false;
+    }
+  }
+  return isEqual;
+}
+
+bool testCopyOperator(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v;
+  v.pushBack(1);
+  v.pushBack(2);
+  Vector< int > yav;
+  yav.pushBack(3);
+  yav.pushBack(4);
+  yav.pushBack(5);
+  try {
+    yav = v;
+  } catch (...) {
+    return false;
+  }
   if (v.isEmpty() || yav.isEmpty()) {
     throw std::logic_error("vectors excepted to be unempty");
   }
