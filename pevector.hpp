@@ -25,14 +25,15 @@ namespace iknk {
 
     // дописать тесты
     T & operator[](size_t id) noexcept; //
-    const T & operator[](size_t id) const noexcept;
+    const T & operator[](size_t id) const noexcept; //
     T & at(size_t id); //
     const T & at(size_t id) const; //
-    void swap(Vector< T > & rhs) noexcept;
+    void swap(Vector< T > & rhs) noexcept; //
     void pushFront(const T & value);
     void pushBack(const T &); //
     void push_back(const T & value);
     void popBack(); //
+    bool operator==(const Vector< T > & rhs) const;
 
     // использовать copy and swap
     // реализовать + тесты
@@ -236,6 +237,16 @@ void iknk::Vector< T >::popBack()
     throw std::logic_error("Logic error: vector is empty");
   }
   size_--;
+}
+
+template< class T >
+bool iknk::Vector< T >::operator==(const Vector< T > & rhs) const
+{
+  bool isEqual = getSize() == rhs.getSize();
+  for (size_t i = 0; isEqual && i < getSize(); ++i) {
+    isEqual = (*this)[i] == rhs[i];
+  }
+  return isEqual;
 }
 
 template< class T >

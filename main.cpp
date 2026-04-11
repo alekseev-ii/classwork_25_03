@@ -83,15 +83,7 @@ bool testCopyConstructor(const char ** pname)
   if (v.isEmpty() || yav.isEmpty()) {
     throw std::logic_error("vectors excepted to be unempty");
   }
-  bool isEqual = yav.getSize() == v.getSize();
-  for (size_t i = 0; isEqual && i < v.getSize(); ++i) {
-    try {
-      isEqual = yav.at(i) == v.at(i);
-    } catch (...) {
-      return false;
-    }
-  }
-  return isEqual;
+  return yav == v;
 }
 
 bool testCopyOperator(const char ** pname)
@@ -112,15 +104,7 @@ bool testCopyOperator(const char ** pname)
   if (v.isEmpty() || yav.isEmpty()) {
     throw std::logic_error("vectors excepted to be unempty");
   }
-  bool isEqual = yav.getSize() == v.getSize();
-  for (size_t i = 0; isEqual && i < v.getSize(); ++i) {
-    try {
-      isEqual = yav.at(i) == v.at(i);
-    } catch (...) {
-      return false;
-    }
-  }
-  return isEqual;
+  return yav == v;
 }
 
 bool testSelfCopyOperator(const char ** pname)
@@ -279,6 +263,35 @@ bool testElementCheckedOutOfBoundConstAccess(const char ** pname)
   } catch (...) {
     return false;
   }
+}
+
+bool testSwap(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v1;
+  v1.pushBack(1);
+  v1.pushBack(2);
+  Vector< int > v2;
+  v2.pushBack(3);
+  v2.pushBack(4);
+  v2.pushBack(5);
+  Vector< int > cv1 = v2, cv2 = v1;
+  cv1.swap(cv2);
+  return cv1 == v1 && cv2 == v2;
+}
+
+bool testOperatorEqual(const char ** pname)
+{
+  *pname = __func__;
+  Vector< int > v1;
+  v1.pushBack(1);
+  v1.pushBack(2);
+  Vector< int > v2;
+  v2.pushBack(3);
+  v2.pushBack(4);
+  v2.pushBack(5);
+  Vector< int > v3 = v2;
+  return !(v1 == v2) && v3 == v2;
 }
 
 int main()
