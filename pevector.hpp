@@ -250,7 +250,7 @@ bool iknk::Vector< T >::operator==(const Vector< T > & rhs) const
 }
 
 template< class T >
-void iknk::Vector<T>::insert(size_t id, const T & value)
+void iknk::Vector< T >::insert(size_t id, const T & value)
 {
   Vector< T > temp(getSize() + 1);
   for (size_t i = 0; i < getSize() + 1; ++i) {
@@ -258,15 +258,15 @@ void iknk::Vector<T>::insert(size_t id, const T & value)
       temp[i] = (*this)[i];
     } else if (i == id) {
       temp[i] = value;
-    }  else {
-      temp[i] = (*this)[i-1];
+    } else {
+      temp[i] = (*this)[i - 1];
     }
   }
   swap(temp);
 }
 
 template< class T >
-void iknk::Vector<T>::insert(size_t id, const Vector<T> & rhs, size_t begin, size_t end)
+void iknk::Vector< T >::insert(size_t id, const Vector< T > & rhs, size_t begin, size_t end)
 {
   size_t len = end - begin;
   Vector< T > temp(getSize() + len);
@@ -281,6 +281,17 @@ void iknk::Vector<T>::insert(size_t id, const Vector<T> & rhs, size_t begin, siz
     } else {
       temp[i + len] = (*this)[i - 1];
     }
+  }
+  swap(temp);
+}
+
+template< class T >
+void iknk::Vector< T >::erase(size_t id)
+{
+  Vector< T > temp(getSize() - 1);
+  for (size_t i = 0; i < getSize() - 1; ++i) {
+    size_t j = i < id ? i : i + 1;
+    temp[i] = (*this)[j];
   }
   swap(temp);
 }
