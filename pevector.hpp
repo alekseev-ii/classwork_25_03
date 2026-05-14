@@ -33,22 +33,10 @@ namespace iknk {
     void popBack();
     bool operator==(const Vector< T > & rhs) const;
 
-    // использовать copy and swap
-    // реализовать + тесты
     void insert(size_t id, const T & value);
     void insert(size_t id, const Vector< T > & rhs, size_t begin, size_t end);
     void erase(size_t id);
     void erase(size_t begin, size_t end);
-
-    // additional
-    // реализовать итераторы (random access) (const/non const)
-    // не тестировать
-    // Придумать по 3 insert/erase (всего 6) но с итераторами
-    struct VectorIterator {
-    };
-
-    template< class FwdIterator >
-    void insert(VectorIterator pos, FwdIterator begin, FwdIterator end);
 
     private:
       explicit Vector(size_t size);
@@ -291,6 +279,18 @@ void iknk::Vector< T >::erase(size_t id)
   Vector< T > temp(getSize() - 1);
   for (size_t i = 0; i < getSize() - 1; ++i) {
     size_t j = i < id ? i : i + 1;
+    temp[i] = (*this)[j];
+  }
+  swap(temp);
+}
+
+template< class T >
+void iknk::Vector<T>::erase(size_t begin, size_t end)
+{
+  size_t len = end - begin;
+  Vector< T > temp(getSize() - len);
+  for (size_t i = 0; i < getSize() - len; ++i) {
+    size_t j = i < begin ? i : i + len;
     temp[i] = (*this)[j];
   }
   swap(temp);
