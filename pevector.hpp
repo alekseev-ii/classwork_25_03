@@ -250,6 +250,22 @@ bool iknk::Vector< T >::operator==(const Vector< T > & rhs) const
 }
 
 template< class T >
+void iknk::Vector<T>::insert(size_t id, const T & value)
+{
+  Vector< T > temp(getSize() + 1);
+  for (size_t i = 0; i < getSize() + 1; ++i) {
+    if (i < id) {
+      temp[i] = (*this)[i];
+    } else if (i == id) {
+      temp[i] = value;
+    }  else {
+      temp[i] = (*this)[i-1];
+    }
+  }
+  swap(temp);
+}
+
+template< class T >
 iknk::Vector< T >::Vector(size_t size):
   data_(size ? new T[size] : nullptr),
   size_(size),
