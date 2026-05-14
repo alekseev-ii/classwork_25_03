@@ -266,6 +266,26 @@ void iknk::Vector<T>::insert(size_t id, const T & value)
 }
 
 template< class T >
+void iknk::Vector<T>::insert(size_t id, const Vector<T> & rhs, size_t begin, size_t end)
+{
+  size_t len = end - begin;
+  Vector< T > temp(getSize() + len);
+
+  for (size_t i = 0; i < getSize() + 1; ++i) {
+    if (i < id) {
+      temp[i] = (*this)[i];
+    } else if (i == id) {
+      for (size_t j = 0; j < len; ++j) {
+        temp(i + j) = rhs[begin + j];
+      }
+    } else {
+      temp[i + len] = (*this)[i - 1];
+    }
+  }
+  swap(temp);
+}
+
+template< class T >
 iknk::Vector< T >::Vector(size_t size):
   data_(size ? new T[size] : nullptr),
   size_(size),
