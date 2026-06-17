@@ -7,7 +7,8 @@
 
 namespace iknk {
   template< class T >
-  struct Vector {
+  struct Vector
+  {
     ~Vector();
     Vector(const Vector< T > & rhs);
     Vector< T > & operator=(const Vector< T > & rhs);
@@ -50,8 +51,7 @@ iknk::Vector< T >::Vector():
   data_(nullptr),
   size_(0),
   capacity_(0)
-{
-}
+{ }
 
 template< class T >
 iknk::Vector< T >::~Vector()
@@ -60,14 +60,12 @@ iknk::Vector< T >::~Vector()
 }
 
 template< class T >
-iknk::Vector< T >::Vector(const Vector< T > & rhs)
+iknk::Vector< T >::Vector(const Vector< T > & rhs):
+  Vector(rhs.getSize())
 {
-  data_ = new T[rhs.getSize()];
   for (size_t i = 0; i < rhs.getSize(); ++i) {
     data_[i] = rhs.data_[i];
   }
-  size_ = rhs.getSize();
-  capacity_ = size_;
 }
 
 template< class T >
@@ -285,7 +283,7 @@ void iknk::Vector< T >::erase(size_t id)
 }
 
 template< class T >
-void iknk::Vector<T>::erase(size_t begin, size_t end)
+void iknk::Vector< T >::erase(size_t begin, size_t end)
 {
   size_t len = end - begin;
   Vector< T > temp(getSize() - len);
@@ -301,7 +299,6 @@ iknk::Vector< T >::Vector(size_t size):
   data_(size ? new T[size] : nullptr),
   size_(size),
   capacity_(size)
-{
-}
+{ }
 
 #endif
